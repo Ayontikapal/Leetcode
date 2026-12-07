@@ -1,17 +1,19 @@
 class Solution {
 public:
     int minimumBuckets(string hamsters) {
-        int n = hamsters.size(), out = 0;
-        for (int i = 0; i < n; i++) {
-            if (hamsters[i] == '.') {
+        int n=hamsters.size(), out = 0;
+        for (int i=0;i<n;i++) {
+            if (hamsters[i]=='.') {
                 continue;
             }
             if (i+1<n && hamsters[i+1]=='.') {
                 out++;
                 i+=2;
-            } else if (i>0 && hamsters[i-1]=='.') {
+            } 
+            else if (i>0 && hamsters[i-1]=='.') {
                 out++;
-            } else {
+            } 
+            else {
                 return -1;
             }
         }
