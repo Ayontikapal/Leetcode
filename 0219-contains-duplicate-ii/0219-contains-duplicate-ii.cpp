@@ -1,16 +1,15 @@
 class Solution {
 public:
     bool containsNearbyDuplicate(vector<int>& nums, int k) {
-        int n=nums.size(), i=0,j=0;
-        set<int>s;
-        for(int i=0;i<n;i++){
-            if(s.count(nums[i])){
-                return true;
+        unordered_map<int,int> mp;
+        for(int i=0;i<nums.size();i++){
+            int x=nums[i];
+            if(mp.find(x)!=mp.end()){
+                if((i-mp[x])<=k){
+                    return true;
+                }
             }
-            s.insert(nums[i]);
-            if(s.size()>k){
-                s.erase(nums[i-k]);
-            }
+            mp[x]=i;
         }
         return false;
     }
