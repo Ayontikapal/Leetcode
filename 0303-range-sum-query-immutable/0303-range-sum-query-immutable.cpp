@@ -1,6 +1,6 @@
 class NumArray {
 public:
-vector<int> pre;
+    vector<int> pre;
     NumArray(vector<int>& nums) {
         pre=nums;
         for (int i = 1; i < pre.size(); i++) {
