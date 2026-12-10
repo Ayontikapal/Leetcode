@@ -2,12 +2,10 @@ class Solution {
 public:
     bool isHappy(int n) {
         int slow = n,fast = n;
-        slow=square(slow);
-        fast=square(square(fast));
-        while(slow!=fast){
+        do{
             slow=square(slow);
             fast=square(square(fast));
-        }
+        } while(slow!=fast);
         return slow==1;
     }
     int square(int num){
