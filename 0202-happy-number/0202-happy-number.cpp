@@ -1,8 +1,7 @@
 class Solution {
 public:
     bool isHappy(int n) {
-        int slow = n;
-        int fast = n;
+        int slow = n,fast = n;
         slow=square(slow);
         fast=square(square(fast));
         while(slow!=fast){
