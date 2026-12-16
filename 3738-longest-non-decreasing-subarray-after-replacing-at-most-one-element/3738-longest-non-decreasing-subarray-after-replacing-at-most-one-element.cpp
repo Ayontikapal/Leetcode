@@ -24,9 +24,7 @@ public:
             }
             if (i > 0 && i < n - 1 &&
                 nums[i - 1] <= nums[i + 1]) {
-
-                ans = max(ans,
-                          left[i - 1] + 1 + right[i + 1]);
+                ans = max(ans, left[i - 1] + 1 + right[i + 1]);
             }
         }
         return min(ans, n);
