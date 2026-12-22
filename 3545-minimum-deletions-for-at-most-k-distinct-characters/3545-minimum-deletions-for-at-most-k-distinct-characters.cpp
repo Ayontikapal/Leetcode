@@ -1,0 +1,20 @@
+class Solution {
+public:
+    int minDeletion(string s, int k) {
+        vector<int> freq(26, 0);
+        for (char ch : s) freq[ch - 'a']++;
+
+        vector<int> f;
+        for (int x : freq)
+            if (x > 0) f.push_back(x);
+        sort(f.begin(), f.end());
+        int rem = max(0, (int)f.size() - k);
+        int ans = 0;
+        for (int i = 0; i < rem; i++) ans += f[i];
+        return ans;
+    }
+};
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
