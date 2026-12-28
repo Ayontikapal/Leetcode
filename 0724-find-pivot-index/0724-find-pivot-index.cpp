@@ -2,7 +2,7 @@ class Solution {
 public:
     int pivotIndex(vector<int>& nums) {
         if(nums.size() == 0) 
-            return - 1;
+            return -1;
         int left = 0, right = 0;
         for(int num : nums){
             right += num;
