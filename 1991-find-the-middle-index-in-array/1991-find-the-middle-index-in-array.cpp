@@ -1,14 +1,15 @@
 class Solution {
 public:
     int findMiddleIndex(vector<int>& nums) {
-        if(nums.size() == 0) return -1;
-        int left = 0, right = 0;
+        int left = 0, right = 0, n=nums.size();
+        if(n == 0) return -1;
         for(int num : nums) 
             right += num;
-
-        for(int i = 0; i < nums.size(); i ++) {
+        for(int i = 0; i < n; i ++) {
             right -= nums[i];
-            if(right == left) return i;
+            if(right == left){
+                return i;
+            }
             left += nums[i];
         }
         return -1;
